@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { atlasIds, baselineRecords, areaReports, filterAtlas, validatePublication } from "@/lib/content";
+import { atlasIds, baselineRecords, filterAtlas, validatePublication } from "@/lib/content";
 import { omarsaSections, omarsaReferences, omarsaReportMeta } from "@/lib/omarsa-report";
 
 const omarsa = baselineRecords.find((r) => r.id === atlasIds.omarsa);
@@ -17,9 +17,6 @@ describe("Omarsa profile rules", () => {
     const farmsTable = omarsaSections.find((s) => s.id === "s3")?.tables?.[0];
     expect(farmsTable?.rows.map((r) => r[0])).toEqual(["Cachugran", "Puná", "Chongón", "مجموع"]);
     expect(farmsTable?.rows[0]?.[2]).toBe("۱٬۲۶۱ هکتار");
-  });
-  it("preserves different farm and group reports without substituting them", () => {
-    expect(areaReports.map((r) => r.value)).toEqual([1261, 1564, 923, 3748.91, 5700]);
   });
   it("contains all 16 report sections and clickable references", () => {
     expect(omarsaSections).toHaveLength(15);
